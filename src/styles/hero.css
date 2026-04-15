@@ -1,0 +1,114 @@
+.hero {
+  width: min(100% - 3rem, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: var(--space-6);
+  align-items: center;
+  min-height: 100vh;
+}
+
+.hero__content {
+  max-width: 38rem;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+}
+
+.hero__description {
+  margin-top: var(--space-4);
+  max-width: 30rem;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+
+.hero__visual {
+  justify-self: end;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.hero__visual-shell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem;
+  border-radius: calc(var(--radius-xl) + 8px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 247, 250, 0.95)),
+    linear-gradient(135deg, rgba(226, 234, 255, 0.9), rgba(255, 255, 255, 0.5));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero__visual-shell::after {
+  content: '';
+  position: absolute;
+  inset: 1rem;
+  border-radius: 28px;
+  border: 1px solid rgba(17, 18, 24, 0.05);
+  pointer-events: none;
+}
+
+.hero__visual-shell img {
+  width: min(100%, 21rem);
+  height: auto;
+  display: block;
+  border-radius: 28px;
+}
+
+.hero__caption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: var(--space-5);
+  }
+
+  .hero__visual {
+    justify-self: stretch;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    width: min(100% - 1.75rem, var(--max-width));
+    padding-bottom: var(--space-6);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 14vw, 4.2rem);
+  }
+
+  .hero__visual-shell img {
+    width: min(100%, 18rem);
+  }
+}

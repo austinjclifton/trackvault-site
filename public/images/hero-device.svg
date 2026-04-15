@@ -1,0 +1,33 @@
+<svg width="960" height="1120" viewBox="0 0 960 1120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1120" rx="88" fill="url(#bg)" />
+  <rect x="252" y="48" width="456" height="1024" rx="64" fill="#10131A" />
+  <rect x="276" y="72" width="408" height="976" rx="48" fill="#F8FAFD" />
+  <rect x="406" y="98" width="148" height="22" rx="11" fill="#10131A" />
+  <rect x="324" y="178" width="312" height="152" rx="32" fill="url(#card1)" />
+  <rect x="348" y="206" width="182" height="18" rx="9" fill="#0F172A" fill-opacity="0.86" />
+  <rect x="348" y="238" width="238" height="12" rx="6" fill="#6A7284" fill-opacity="0.55" />
+  <rect x="348" y="262" width="210" height="12" rx="6" fill="#6A7284" fill-opacity="0.4" />
+  <rect x="324" y="362" width="148" height="148" rx="28" fill="#E8F0FF" />
+  <rect x="488" y="362" width="148" height="148" rx="28" fill="#F2F5FA" />
+  <rect x="324" y="526" width="312" height="212" rx="32" fill="#FFFFFF" />
+  <path d="M364 664C404 596 454 562 514 562C566 562 602 588 622 640" stroke="#4C7BFF" stroke-width="20" stroke-linecap="round" />
+  <circle cx="404" cy="646" r="18" fill="#0F172A" />
+  <circle cx="494" cy="594" r="18" fill="#4C7BFF" />
+  <circle cx="592" cy="636" r="18" fill="#A7C0FF" />
+  <rect x="324" y="762" width="312" height="232" rx="32" fill="#F6F8FC" />
+  <rect x="352" y="802" width="256" height="16" rx="8" fill="#10131A" fill-opacity="0.92" />
+  <rect x="352" y="834" width="220" height="12" rx="6" fill="#7C8597" fill-opacity="0.52" />
+  <rect x="352" y="894" width="256" height="68" rx="20" fill="#FFFFFF" />
+  <rect x="372" y="916" width="98" height="12" rx="6" fill="#0F172A" fill-opacity="0.86" />
+  <rect x="532" y="914" width="56" height="16" rx="8" fill="#D6E3FF" />
+  <defs>
+    <linearGradient id="bg" x1="480" y1="0" x2="480" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF3FF" />
+      <stop offset="1" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="card1" x1="480" y1="178" x2="480" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#EFF4FF" />
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,30 @@
+.section-heading {
+  max-width: 40rem;
+}
+
+.section-heading--centered {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-heading__eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.section-heading__description {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 38rem;
+}

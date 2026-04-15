@@ -1,0 +1,21 @@
+.page-shell {
+  position: relative;
+  overflow-x: clip;
+}
+
+.page-shell::before {
+  content: '';
+  position: absolute;
+  inset: 4rem auto auto 50%;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(226, 234, 255, 0.65), transparent 68%);
+  transform: translateX(-10%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+}
