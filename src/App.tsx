@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import FeaturesSection from './components/FeaturesSection';
@@ -54,6 +56,8 @@ function App() {
         copyrightName={appContent.footer.copyrightName}
         templateNote={appContent.footer.templateNote}
       />
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
