@@ -40,19 +40,48 @@ export default {
     const origin = request.headers.get('origin');
     const url = new URL(request.url);
 
-    // Only accept POST to /contact
-    if (request.method !== 'POST' || url.pathname !== '/contact') {
+    // Only accept POST or OPTIONS to /contact
+    if (url.pathname !== '/contact') {
       return new Response(JSON.stringify({ error: 'Not found' }), {
         status: 404,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': origin ?? '*',
+        },
       });
     }
 
-    // CORS: block requests from untrusted origins
+    // Handle preflight OPTIONS requests
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': origin ?? '*',
+          'Access-Control-Allow-Methods': 'POST',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '86400',
+        },
+      });
+    }
+
+    if (request.method !== 'POST') {
+      return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+        status: 405,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': origin ?? '*',
+        },
+      });
+    }
+
+    // Block requests from untrusted origins
     if (!isValidOrigin(origin)) {
       return new Response(JSON.stringify({ error: 'Forbidden' }), {
         status: 403,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': origin ?? '*',
+        },
       });
     }
 
