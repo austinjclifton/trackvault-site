@@ -3,6 +3,9 @@ import type { ContactFieldLabels, ContactReasonOption } from '../data/appContent
 import SectionHeading from './SectionHeading';
 import '../styles/contact.css';
 
+// Proxied through a Cloudflare Worker — the Formspree ID never reaches the browser
+const WORKER_ENDPOINT = 'https://trackvault-contact.cliftonweatherapp.workers.dev/contact';
+
 type ContactSectionProps = {
   heading: string;
   description: string;
@@ -27,6 +30,9 @@ const initialValues: FormValues = {
   message: '',
 };
 
+// Matches the HTML5 <input type="email"> validity check — accepts +, dots, etc.
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
 function ContactSection({
   heading,
   description,
@@ -37,8 +43,9 @@ function ContactSection({
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [statusMessage, setStatusMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const validate = () => {
+  const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
 
     if (!values.name.trim()) {
@@ -47,11 +54,11 @@ function ContactSection({
 
     if (!values.email.trim()) {
       nextErrors.email = 'Please enter your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    } else if (!EMAIL_REGEX.test(values.email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
 
-    if (!values.reason.trim()) {
+    if (!values.reason) {
       nextErrors.reason = 'Please choose what this message is about.';
     }
 
@@ -64,7 +71,20 @@ function ContactSection({
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleChange =
+    (field: keyof FormValues) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+      setValues({ ...values, [field]: event.target.value });
+      // Clear error for this field as soon as the user starts fixing it
+      if (errors[field]) {
+        setErrors((prev) => {
+          const next = { ...prev };
+          delete next[field];
+          return next;
+        });
+      }
+    };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
@@ -74,8 +94,32 @@ function ContactSection({
       return;
     }
 
-    setStatusMessage(successMessage);
-    setValues(initialValues);
+    setIsSubmitting(true);
+    setStatusMessage('');
+
+    try {
+      const response = await fetch(WORKER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          reason: values.reason,
+          message: values.message,
+        }),
+      });
+
+      if (response.ok) {
+        setStatusMessage(successMessage);
+        setValues(initialValues);
+      } else {
+        setStatusMessage('Something went wrong. Please try again or email us directly.');
+      }
+    } catch {
+      setStatusMessage('Could not send your message. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -96,7 +140,7 @@ function ContactSection({
               type="text"
               autoComplete="name"
               value={values.name}
-              onChange={(event) => setValues({ ...values, name: event.target.value })}
+              onChange={handleChange('name')}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'name-error' : undefined}
             />
@@ -115,7 +159,7 @@ function ContactSection({
               type="email"
               autoComplete="email"
               value={values.email}
-              onChange={(event) => setValues({ ...values, email: event.target.value })}
+              onChange={handleChange('email')}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'email-error' : undefined}
             />
@@ -132,7 +176,7 @@ function ContactSection({
               id="reason"
               name="reason"
               value={values.reason}
-              onChange={(event) => setValues({ ...values, reason: event.target.value })}
+              onChange={handleChange('reason')}
               aria-invalid={Boolean(errors.reason)}
               aria-describedby={errors.reason ? 'reason-error' : undefined}
             >
@@ -158,7 +202,7 @@ function ContactSection({
               rows={5}
               placeholder="Tell us what you need, what happened, or what kind of response would be most helpful."
               value={values.message}
-              onChange={(event) => setValues({ ...values, message: event.target.value })}
+              onChange={handleChange('message')}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'message-error' : undefined}
             />
@@ -169,8 +213,12 @@ function ContactSection({
             ) : null}
           </div>
 
-          <button className="button button--primary contact-form__submit" type="submit">
-            {labels.submit}
+          <button
+            className="button button--primary contact-form__submit"
+            type="submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Sending…' : labels.submit}
           </button>
 
           <p className="contact-form__status" aria-live="polite">

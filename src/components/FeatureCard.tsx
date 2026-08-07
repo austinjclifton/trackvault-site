@@ -4,6 +4,8 @@ type FeatureCardProps = {
   feature: FeatureItem;
 };
 
+// Moved to module scope — previously declared inside FeatureCard, causing
+// a new function object to be created on every render of every card.
 function FeatureIcon({ icon }: { icon: string }) {
   switch (icon) {
     case 'storage':

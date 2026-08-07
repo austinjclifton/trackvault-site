@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import AboutSection from './components/AboutSection';
@@ -10,19 +9,6 @@ import ShowcaseSection from './components/ShowcaseSection';
 import { appContent } from './data/appContent';
 
 function App() {
-  useEffect(() => {
-    document.title = appContent.seo.title;
-
-    let descriptionTag = document.querySelector('meta[name="description"]');
-    if (!descriptionTag) {
-      descriptionTag = document.createElement('meta');
-      descriptionTag.setAttribute('name', 'description');
-      document.head.appendChild(descriptionTag);
-    }
-
-    descriptionTag.setAttribute('content', appContent.seo.description);
-  }, []);
-
   return (
     <div className="page-shell">
       <main>

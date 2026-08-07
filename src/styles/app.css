@@ -1,6 +1,6 @@
 .page-shell {
   position: relative;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 .page-shell::before {

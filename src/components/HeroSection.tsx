@@ -24,9 +24,9 @@ function HeroSection({ content }: HeroSectionProps) {
         </div>
       </div>
 
-      <div className="hero__visual" aria-label="Application preview">
+      <div className="hero__visual">
         <div className="hero__visual-shell">
-          <img src={content.mockup.src} alt={content.mockup.alt} />
+          <img src={content.mockup.src} alt={content.mockup.alt} width={1206} height={2622} decoding="async" />
         </div>
         <p className="hero__caption">{content.mockup.caption}</p>
       </div>

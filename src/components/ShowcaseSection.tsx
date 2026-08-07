@@ -17,12 +17,26 @@ function ShowcaseSection({ heading, description, items }: ShowcaseSectionProps) 
           <article className="showcase-card" key={item.title}>
             <div className="showcase-card__media">
               {item.type === 'video' ? (
-                <video controls playsInline preload="metadata" aria-label={item.alt}>
-                  <source src={item.src} />
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={item.alt}
+                  width={1206}
+                  height={2622}
+                >
+                  <source src={item.src} type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               ) : (
-                <img src={item.src} alt={item.alt} />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={1206}
+                  height={2622}
+                  loading="lazy"
+                  decoding="async"
+                />
               )}
             </div>
             <div className="showcase-card__body">

@@ -1,0 +1,9 @@
+name = "trackvault-contact"
+main = "src/contact-worker/index.ts"
+compatibility_date = "2024-01-01"
+account_id = "0ecfea96b6f1bdfaa4ddb9281e073d67"
+
+# Workers.dev subdomain — accessible at https://trackvault-contact.<your-subdomain>.workers.dev
+# Replace <your-subdomain> with your Cloudflare Workers.dev subdomain.
+# You can find it at: https://dash.cloudflare.com -> Workers & Pages -> Overview -> Custom Domain
+workers_dev = true

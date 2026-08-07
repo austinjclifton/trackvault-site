@@ -4,17 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- SEO -->
+    <title>TrackVault | Private Music Storage and Playback for iPhone</title>
     <meta
       name="description"
-      content="TrackVault is an iPhone app for importing, organizing, storing, and playing your personal music library offline."
+      content="TrackVault is an iPhone music vault for importing, organizing, storing, and playing your personal audio library offline."
     />
-    <title>TrackVault</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TrackVault | Private Music Storage and Playback for iPhone" />
+    <meta
+      property="og:description"
+      content="TrackVault is an iPhone music vault for importing, organizing, storing, and playing your personal audio library offline."
+    />
+    <meta property="og:image" content="/images/trackvault-library-light.png" />
+    <meta property="og:url" content="https://trackvault.app" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TrackVault | Private Music Storage and Playback for iPhone" />
+    <meta
+      name="twitter:description"
+      content="TrackVault is an iPhone music vault for importing, organizing, storing, and playing your personal audio library offline."
+    />
+    <meta name="twitter:image" content="/images/trackvault-library-light.png" />
+
+    <!-- Fonts: preconnect first, then load stylesheet asynchronously -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
